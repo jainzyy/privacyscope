@@ -1,0 +1,802 @@
+{
+  "metadata": {
+    "project_name": "PrivacyScope",
+    "methodology": "Duo-State Privacy & Security Index (DS-PSI)",
+    "version": "1.0.0",
+    "assessment_date": "2026-12-01",
+    "regional_baseline": "India (DPDP Act 2023 & DPDP Rules 2025 phased schedule; Non-EEA Terms)",
+    "primary_test_device": "Samsung Galaxy S24 Ultra (Android 17, One UI 9.0)",
+    "secondary_devices": [
+      "iPad Pro (iPadOS)",
+      "Lenovo Laptop (Windows 11 Home Single Language)"
+    ],
+    "platforms": {
+      "signal": {
+        "name": "Signal Private Messenger",
+        "developer": "Signal Technology Foundation (501(c)(3) Nonprofit)",
+        "app_version": "8.37.3 (Android, S24 Ultra); verified with iPadOS & Windows Desktop",
+        "verification_mode": "Fresh install from scratch (Default UI + Screen Security ON by default)"
+      },
+      "whatsapp": {
+        "name": "WhatsApp Messenger",
+        "developer": "WhatsApp LLC / Meta Platforms, Inc.",
+        "app_version": "2.26.46.82 (Android, S24 Ultra); verified with iPadOS & Windows Web",
+        "verification_mode": "Live existing account (Hardened/current UI + documented factory defaults)"
+      }
+    },
+    "scale": {
+      "indicator_min": 0,
+      "indicator_max": 5,
+      "total_weight": 100,
+      "output_scale_max": 5.0
+    },
+    "rating_bands_5": [
+      {"min": 4.5, "max": 5.0, "label": "Excellent"},
+      {"min": 4.0, "max": 4.49, "label": "Very Strong"},
+      {"min": 3.5, "max": 3.99, "label": "Strong"},
+      {"min": 3.0, "max": 3.49, "label": "Moderate"},
+      {"min": 2.0, "max": 2.99, "label": "Weak"},
+      {"min": 0.0, "max": 1.99, "label": "Poor"}
+    ]
+  },
+  "dimensions": [
+    {
+      "id": "D",
+      "name": "Data Collection & Minimization",
+      "weight": 15,
+      "course_concepts": ["Data Privacy & Ethical Issues", "Data Minimization", "PII & Re-identification (Cote 2021)"],
+      "pbd_stage": "Engage & Document"
+    },
+    {
+      "id": "E",
+      "name": "Encryption & Communication Security",
+      "weight": 20,
+      "course_concepts": ["Data Security (CIA Triad)", "Cryptographic Integrity", "Prekey & MitM Threat Modeling"],
+      "pbd_stage": "Assess"
+    },
+    {
+      "id": "M",
+      "name": "Metadata Protection",
+      "weight": 15,
+      "course_concepts": ["Security vs. Surveillance", "Social Graph & Network Exposure", "Insight over Identity (Pentland & Rahnama 2022)"],
+      "pbd_stage": "Assess"
+    },
+    {
+      "id": "A",
+      "name": "Account & Identity Security",
+      "weight": 10,
+      "course_concepts": ["Identity & Governance", "Data Breaches & Account Takeover", "Authentication Architecture"],
+      "pbd_stage": "Mitigate"
+    },
+    {
+      "id": "U",
+      "name": "User Privacy Controls",
+      "weight": 12,
+      "course_concepts": ["Privacy Paradox (Chamorro-Premuzic & Nahai 2017)", "Consent & User Agency", "Privacy by Choice vs. Default"],
+      "pbd_stage": "Mitigate"
+    },
+    {
+      "id": "R",
+      "name": "Data Retention & Backups",
+      "weight": 10,
+      "course_concepts": ["Data Lifecycle & Retention", "Security-Usability Trade-off", "Residual Device Exposure"],
+      "pbd_stage": "Mitigate"
+    },
+    {
+      "id": "T",
+      "name": "Third-Party Sharing & Ecosystem",
+      "weight": 8,
+      "course_concepts": ["Data Governance", "Flows over Silos", "Affiliate & AI Data Exposure (Mastercard Case)"],
+      "pbd_stage": "Assess & Mitigate"
+    },
+    {
+      "id": "G",
+      "name": "Governance, Legal & Transparency",
+      "weight": 10,
+      "course_concepts": ["India DPDP Act 2023 & Rules 2025", "CCI Antitrust Oversight", "Accountability & Audit"],
+      "pbd_stage": "Audit"
+    }
+  ],
+  "toggles": [
+    {
+      "id": "sig_username_hide_number",
+      "platform": "signal",
+      "label": "Hide phone number discovery ('Who can find me by number' -> Nobody + Username)",
+      "default_on": false,
+      "affected_indicators": {"D01": 1, "M04": 1, "U01": 2}
+    },
+    {
+      "id": "sig_deny_contacts",
+      "platform": "signal",
+      "label": "Revoke OS Contacts permission after setup",
+      "default_on": false,
+      "affected_indicators": {"D02": 1}
+    },
+    {
+      "id": "sig_verify_safety_num",
+      "platform": "signal",
+      "label": "Verify Safety Numbers & enable key-change alerts",
+      "default_on": false,
+      "affected_indicators": {"E04": 1}
+    },
+    {
+      "id": "sig_sealed_sender_anyone",
+      "platform": "signal",
+      "label": "Allow Sealed Sender from non-contacts",
+      "default_on": false,
+      "affected_indicators": {"M01": 1}
+    },
+    {
+      "id": "sig_always_relay_calls",
+      "platform": "signal",
+      "label": "Enable 'Always Relay Calls' (hides IP from peers)",
+      "default_on": false,
+      "affected_indicators": {"M03": 1}
+    },
+    {
+      "id": "sig_reg_lock_screen_lock",
+      "platform": "signal",
+      "label": "Enable Registration Lock + Screen Lock + Screen Security",
+      "default_on": false,
+      "affected_indicators": {"A01": 1, "A02": 2, "R03": 1}
+    },
+    {
+      "id": "sig_disable_read_typing",
+      "platform": "signal",
+      "label": "Disable Read Receipts & Typing Indicators",
+      "default_on": false,
+      "affected_indicators": {"U02": 2, "U03": 2}
+    },
+    {
+      "id": "sig_default_disappearing",
+      "platform": "signal",
+      "label": "Set Default Disappearing Message Timer + Secure/Local Encrypted Backup",
+      "default_on": false,
+      "affected_indicators": {"U04": 1, "R01": 2, "R02": 1}
+    },
+    {
+      "id": "wa_two_step_passkey",
+      "platform": "whatsapp",
+      "label": "Enable Two-Step Verification (PIN/Alphanumeric) + Hardware Passkey",
+      "default_on": false,
+      "affected_indicators": {"A01": 4, "A02": 3}
+    },
+    {
+      "id": "wa_e2ee_backup",
+      "platform": "whatsapp",
+      "label": "Enable End-to-End Encrypted Cloud Backups (Passkey / 64-digit key)",
+      "default_on": false,
+      "affected_indicators": {"R02": 3, "A04": 1}
+    },
+    {
+      "id": "wa_visibility_hardening",
+      "platform": "whatsapp",
+      "label": "Restrict Last Seen, Online, Profile Photo, About & Groups to Contacts/Nobody",
+      "default_on": false,
+      "affected_indicators": {"U01": 2, "U02": 3, "U03": 3, "M04": 1}
+    },
+    {
+      "id": "wa_protect_ip_calls",
+      "platform": "whatsapp",
+      "label": "Enable 'Protect IP Address in Calls' & Disable Link Previews",
+      "default_on": false,
+      "affected_indicators": {"M03": 2, "M02": 1}
+    },
+    {
+      "id": "wa_strict_adv_chat_lock",
+      "platform": "whatsapp",
+      "label": "Enable Silence Unknown Callers, Chat Lock, Advanced Chat Privacy & Strict Settings",
+      "default_on": false,
+      "affected_indicators": {"U04": 3, "R03": 3, "T02": 1}
+    },
+    {
+      "id": "wa_disappearing_default",
+      "platform": "whatsapp",
+      "label": "Enable Default Message Timer & Security Notifications",
+      "default_on": false,
+      "affected_indicators": {"R01": 2, "E04": 1}
+    }
+  ],
+  "indicators": [
+    {
+      "id": "D01",
+      "dimension_id": "D",
+      "name": "Personal Information Required at Registration",
+      "weight": 4,
+      "configurable": true,
+      "rubric": "0=Full identity/KYC; 2=Phone number required at registration; 3=Phone required to register but hideable via username; 5=Anonymous registration without PII.",
+      "signal_default": 2,
+      "signal_hardened": 3,
+      "signal_confidence": "A",
+      "signal_note": "Verified on v8.37.3: fresh setup offers 'Register without number'; usernames allow hiding phone number in chats.",
+      "whatsapp_default": 2,
+      "whatsapp_hardened": 2,
+      "whatsapp_confidence": "A",
+      "whatsapp_note": "Phone number + profile name mandatory; iPadOS UI confirms 'Usernames are coming soon' (not yet active).",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames",
+        "https://www.whatsapp.com/legal/privacy-policy"
+      ]
+    },
+    {
+      "id": "D02",
+      "dimension_id": "D",
+      "name": "Contacts & Address-Book Collection",
+      "weight": 4,
+      "configurable": true,
+      "rubric": "0=Plaintext contact upload stored permanently; 1=Contact upload/processing; 4=Cryptographic Private Contact Discovery; 5=Private discovery + OS permission revoked.",
+      "signal_default": 4,
+      "signal_hardened": 5,
+      "signal_confidence": "A",
+      "signal_note": "Verified on v8.37.3: fresh install allows 'Not now' on Contacts & Phone calls; uses SGX Private Contact Discovery.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 2,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Uploads/syncs address book phone numbers; revoking OS permission degrades usability.",
+      "evidence_urls": [
+        "https://signal.org/blog/contact-discovery/",
+        "https://www.whatsapp.com/legal/privacy-policy"
+      ]
+    },
+    {
+      "id": "D03",
+      "dimension_id": "D",
+      "name": "Device, Diagnostic & Usage Telemetry Collection",
+      "weight": 4,
+      "configurable": false,
+      "rubric": "0=Continuous behavioral telemetry; 1=Broad device/connection/usage logs; 4=Minimal server logs (creation + last connection date only); 5=Zero telemetry.",
+      "signal_default": 4,
+      "signal_hardened": 4,
+      "signal_confidence": "A",
+      "signal_note": "Server stores only registration timestamp and last connection date (verified by subpoena disclosures).",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 1,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Non-EEA policy documents collection of device, IP, battery/signal, usage, and interaction diagnostics.",
+      "evidence_urls": [
+        "https://signal.org/bigbrother/",
+        "https://www.whatsapp.com/legal/privacy-policy"
+      ]
+    },
+    {
+      "id": "D04",
+      "dimension_id": "D",
+      "name": "Data Minimization & Optional Collection Controls",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=Forced bundled collection; 1=Broad baseline with minor opt-outs; 4=Strong default minimization; 5=Strict minimization with zero optional profiling.",
+      "signal_default": 4,
+      "signal_hardened": 5,
+      "signal_confidence": "B",
+      "signal_note": "Architecture minimizes data at rest; link previews/Giphy optional.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 2,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Broad operational collection; hardening disables link previews and AI chat exposure.",
+      "evidence_urls": [
+        "https://signal.org/legal/",
+        "https://www.whatsapp.com/legal/privacy-policy"
+      ]
+    },
+    {
+      "id": "E01",
+      "dimension_id": "E",
+      "name": "End-to-End Encryption of 1-on-1 Messages",
+      "weight": 5,
+      "configurable": false,
+      "rubric": "0=Plaintext; 2=TLS only; 3=Opt-in E2EE; 5=Always-on Signal Protocol E2EE by default.",
+      "signal_default": 5,
+      "signal_hardened": 5,
+      "signal_confidence": "A",
+      "signal_note": "Always-on Signal Protocol E2EE with Perfect Forward Secrecy.",
+      "whatsapp_default": 5,
+      "whatsapp_hardened": 5,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Default Signal-Protocol-derived E2EE for personal 1-on-1 chats.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/360007320391-Is-it-private-Can-I-trust-it",
+        "https://faq.whatsapp.com/820124435853543"
+      ]
+    },
+    {
+      "id": "E02",
+      "dimension_id": "E",
+      "name": "End-to-End Encryption of Group Conversations",
+      "weight": 4,
+      "configurable": false,
+      "rubric": "0=Unencrypted groups; 3=Partial; 5=Always-on E2EE for standard groups.",
+      "signal_default": 5,
+      "signal_hardened": 5,
+      "signal_confidence": "A",
+      "signal_note": "Signal Private Group System encrypts group content and group membership state.",
+      "whatsapp_default": 5,
+      "whatsapp_hardened": 5,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Standard WhatsApp groups are E2EE (note: Channels and Meta AI chats are excluded from E2EE).",
+      "evidence_urls": [
+        "https://signal.org/blog/signal-private-group-system/",
+        "https://faq.whatsapp.com/820124435853543"
+      ]
+    },
+    {
+      "id": "E03",
+      "dimension_id": "E",
+      "name": "End-to-End Encryption of Voice & Video Calls",
+      "weight": 4,
+      "configurable": false,
+      "rubric": "0=Unencrypted; 3=Transport encrypted only; 5=Default E2EE voice/video calls.",
+      "signal_default": 5,
+      "signal_hardened": 5,
+      "signal_confidence": "A",
+      "signal_note": "All 1-on-1 and group voice/video calls are end-to-end encrypted by default.",
+      "whatsapp_default": 5,
+      "whatsapp_hardened": 5,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Personal voice and video calls are end-to-end encrypted by default.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/360007320391-Is-it-private-Can-I-trust-it",
+        "https://engineering.fb.com/2023/11/08/security/whatsapp-calls-enhancing-security/"
+      ]
+    },
+    {
+      "id": "E04",
+      "dimension_id": "E",
+      "name": "Cryptographic Key Management & Active-Attack Resistance",
+      "weight": 7,
+      "configurable": true,
+      "rubric": "0=No verification; 3=Security codes with implementation weaknesses; 4=Verified implementation or active alerts; 5=Audited open implementation + verified keys.",
+      "signal_default": 4,
+      "signal_hardened": 5,
+      "signal_confidence": "A",
+      "signal_note": "Verified on v8.37.3: 'Automatic key verification' ON by default + Safety Numbers + open-source libsignal.",
+      "whatsapp_default": 3,
+      "whatsapp_hardened": 4,
+      "whatsapp_confidence": "A",
+      "whatsapp_note": "Security codes exist, but USENIX WOOT 2025 ('Prekey Pogo') demonstrated prekey-depletion risks degrading forward secrecy; Hardened enables key-change alerts.",
+      "evidence_urls": [
+        "https://github.com/signalapp/libsignal",
+        "https://www.usenix.org/conference/woot25/presentation/gegenhuber"
+      ]
+    },
+    {
+      "id": "M01",
+      "dimension_id": "M",
+      "name": "Communication Metadata Minimization",
+      "weight": 5,
+      "configurable": true,
+      "rubric": "0=Full plaintext routing logs; 1=Server logs communication pairs/times; 4=Sealed Sender for contacts; 5=Sealed Sender extended to non-contacts.",
+      "signal_default": 4,
+      "signal_hardened": 5,
+      "signal_confidence": "A",
+      "signal_note": "Sealed Sender hides sender identity from servers for contacts by default; opt-in for non-contacts.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 1,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Routing, delivery timestamps, and participant metadata are visible to WhatsApp servers.",
+      "evidence_urls": [
+        "https://signal.org/blog/sealed-sender/",
+        "https://www.whatsapp.com/legal/privacy-policy"
+      ]
+    },
+    {
+      "id": "M02",
+      "dimension_id": "M",
+      "name": "Sender / Recipient & Interaction Graph Exposure",
+      "weight": 4,
+      "configurable": true,
+      "rubric": "0=Fully exposed; 1=Routing + link-preview leakage; 2=Partial mitigation; 4=Encrypted group membership + Sealed Sender.",
+      "signal_default": 4,
+      "signal_hardened": 4,
+      "signal_confidence": "A",
+      "signal_note": "Private Groups + Sealed Sender conceal social graph from server, though network timing remains observable.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 2,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Group lists and interaction frequency processed server-side; disabling link previews reduces URL leakage.",
+      "evidence_urls": [
+        "https://signal.org/blog/sealed-sender/",
+        "https://www.whatsapp.com/legal/privacy-policy"
+      ]
+    },
+    {
+      "id": "M03",
+      "dimension_id": "M",
+      "name": "IP Address & Network-Level Exposure",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=IP broadcast publicly; 1=P2P calls expose IP to peers by default; 3=Optional call relay hides IP from peers (server sees IP); 5=Built-in onion/mixnet.",
+      "signal_default": 2,
+      "signal_hardened": 3,
+      "signal_confidence": "B",
+      "signal_note": "Calls default to P2P for contacts (low latency); 'Always Relay Calls' hides IP from peers via Signal servers.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 3,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Default P2P calls expose caller/callee IP; 'Protect IP Address in Calls' relays calls via WhatsApp servers.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/360007320391-Is-it-private-Can-I-trust-it",
+        "https://engineering.fb.com/2023/11/08/security/whatsapp-calls-enhancing-security/"
+      ]
+    },
+    {
+      "id": "M04",
+      "dimension_id": "M",
+      "name": "Contact Discovery & Social Graph Reconstruction Resistance",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=Open enumeration; 1=Phone lookup unrestricted; 4=Private discovery; 5=Private discovery + 'Find me by number' set to Nobody.",
+      "signal_default": 4,
+      "signal_hardened": 5,
+      "signal_confidence": "A",
+      "signal_note": "Default allows number lookup ('Everybody'); Hardened sets 'Who can find me by number' to 'Nobody'.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 2,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Any user with a phone number can discover WhatsApp presence; restricting Groups to Contacts limits unsolicited adds.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames",
+        "https://faq.whatsapp.com/3307102709559968"
+      ]
+    },
+    {
+      "id": "A01",
+      "dimension_id": "A",
+      "name": "Multi-Factor / Additional Account Authentication",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=None; 1=SMS OTP only; 3=Mandatory PIN; 4=PIN + Registration Lock / Biometrics; 5=Hardware Passkey + strong 2FA.",
+      "signal_default": 3,
+      "signal_hardened": 4,
+      "signal_confidence": "A",
+      "signal_note": "Verified on v8.37.3: Signal PIN active on setup, while Registration Lock is OFF by default.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 5,
+      "whatsapp_confidence": "A",
+      "whatsapp_note": "Verified on v2.26.46.82: supports hardware Passkeys + Two-Step Verification (actively migrating PIN to stronger password).",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN",
+        "https://faq.whatsapp.com/1095301557782068"
+      ]
+    },
+    {
+      "id": "A02",
+      "dimension_id": "A",
+      "name": "Account Takeover & SIM-Swap Protection",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=Vulnerable to single SMS; 1=SMS-only default; 2=PIN without lock; 4=Registration Lock / 2FA + Passkey resisting SIM-swap.",
+      "signal_default": 2,
+      "signal_hardened": 4,
+      "signal_confidence": "B",
+      "signal_note": "Registration Lock (off by default on fresh setup) blocks unauthorized re-registration via SIM swap for 7 days.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 4,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Default SMS OTP is exposed to SIM-swap fraud; enabling 2FA + Passkey strongly mitigates SIM-swap takeover.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/360007059792-Signal-PIN",
+        "https://faq.whatsapp.com/1278661612895630"
+      ]
+    },
+    {
+      "id": "A03",
+      "dimension_id": "A",
+      "name": "Device Linking & Active Session Management",
+      "weight": 2,
+      "configurable": false,
+      "rubric": "0=Unmonitored sessions; 3=Device list + remote unlink; 4=QR auth + encrypted multi-device key sync + audit log.",
+      "signal_default": 3,
+      "signal_hardened": 4,
+      "signal_confidence": "B",
+      "signal_note": "Linked Devices screen allows inspection and immediate unlinking (Desktop/iPad); no web browser client.",
+      "whatsapp_default": 3,
+      "whatsapp_hardened": 4,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Linked Devices dashboard shows active device OS, last active time, and allows biometric-gated linking/removal.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/360007320551-Linked-Devices/",
+        "https://faq.whatsapp.com/1095301557782068"
+      ]
+    },
+    {
+      "id": "A04",
+      "dimension_id": "A",
+      "name": "Account Recovery Security & Availability Trade-off",
+      "weight": 2,
+      "configurable": true,
+      "rubric": "0=Insecure plaintext recovery; 3=Encrypted recovery with data-loss risk; 4=Encrypted multi-option recovery (Passkey/Password/Key).",
+      "signal_default": 3,
+      "signal_hardened": 3,
+      "signal_confidence": "B",
+      "signal_note": "SVR PIN restores profile/contacts only, not chats; losing device + 64-char key causes permanent chat loss.",
+      "whatsapp_default": 3,
+      "whatsapp_hardened": 4,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Supports encrypted backup recovery via Passkey, user password, or 64-digit key; balances security and availability.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/9708267671322-Signal-Secure-Backups",
+        "https://faq.whatsapp.com/490592613091019"
+      ]
+    },
+    {
+      "id": "U01",
+      "dimension_id": "U",
+      "name": "Profile & Phone-Number Visibility Controls",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=Always public; 1=Broad default profile exposure; 3=Contact-restricted profile (phone still visible); 5=Phone number hidden by default + username.",
+      "signal_default": 3,
+      "signal_hardened": 5,
+      "signal_confidence": "B",
+      "signal_note": "Default 'Who can see my number' is Nobody, 'Find by number' is Everybody; Hardened hides both + uses Username.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 3,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Profile Photo/About/Status default broad; Hardened locks to Contacts/Nobody, but phone number remains visible.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/6712070553754-Phone-Number-Privacy-and-Usernames",
+        "https://faq.whatsapp.com/3307102709559968"
+      ]
+    },
+    {
+      "id": "U02",
+      "dimension_id": "U",
+      "name": "Online Status, Last Seen & Activity Visibility",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=Broadcast to all with no toggle; 1=Broadcast broadly by default; 2=No online broadcast but receipts active; 4=Fully restricted activity visibility.",
+      "signal_default": 2,
+      "signal_hardened": 4,
+      "signal_confidence": "B",
+      "signal_note": "No 'Online/Last Seen' indicator at all (major privacy advantage); Read Receipts/Typing Indicators on by default.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 4,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Broadcasts Last Seen & Online by default; Hardened sets Last Seen=Nobody and Online=Same as Last Seen.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal/",
+        "https://faq.whatsapp.com/3307102709559968"
+      ]
+    },
+    {
+      "id": "U03",
+      "dimension_id": "U",
+      "name": "Read Receipts, Typing Indicators & Presence Controls",
+      "weight": 2,
+      "configurable": true,
+      "rubric": "0=Mandatory receipts; 1=On by default; 2=Partial toggle; 4=Symmetrical opt-out for receipts and typing indicators.",
+      "signal_default": 2,
+      "signal_hardened": 4,
+      "signal_confidence": "B",
+      "signal_note": "Read receipts and typing indicators are enabled by default and can both be disabled.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 4,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Read receipts enabled by default; disabling turns off 1-on-1 receipts (still shown in groups).",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/9932632052378-How-to-protect-yourself-on-Signal/",
+        "https://faq.whatsapp.com/3307102709559968"
+      ]
+    },
+    {
+      "id": "U04",
+      "dimension_id": "U",
+      "name": "Blocking, Disappearing Messages & Capture / Chat-Lock Protections",
+      "weight": 4,
+      "configurable": true,
+      "rubric": "0=None; 2=Basic blocking/disappearing; 4=Disappearing + Screen Security/View-Once; 5=Chat Lock + Advanced Chat Privacy + Strict Account Settings.",
+      "signal_default": 3,
+      "signal_hardened": 4,
+      "signal_confidence": "A",
+      "signal_note": "Verified on v8.37.3: Blocking, Disappearing Messages, and Screen Security (ON by default, blocked screenshots until disabled).",
+      "whatsapp_default": 2,
+      "whatsapp_hardened": 5,
+      "whatsapp_confidence": "A",
+      "whatsapp_note": "Verified on v2.26.46.82: Privacy -> Advanced exposes Strict Account Settings, Block Unknown Messages, Disable Link Previews, plus Chat Lock.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/360043469312-Screen-Security",
+        "https://blog.whatsapp.com/introducing-advanced-chat-privacy"
+      ]
+    },
+    {
+      "id": "R01",
+      "dimension_id": "R",
+      "name": "Message Retention & Deletion Mechanisms",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=Indefinite server storage; 2=Indefinite local storage by default; 4=Configurable Default Disappearing Message Timer.",
+      "signal_default": 2,
+      "signal_hardened": 4,
+      "signal_confidence": "B",
+      "signal_note": "Messages not stored on server after delivery, but persist locally unless Default Disappearing Timer is enabled.",
+      "whatsapp_default": 2,
+      "whatsapp_hardened": 4,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Delivered messages removed from servers; Default Message Timer enables automatic local expiry.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/360007320771-Set-and-manage-disappearing-messages",
+        "https://faq.whatsapp.com/3307102709559968"
+      ]
+    },
+    {
+      "id": "R02",
+      "dimension_id": "R",
+      "name": "Cloud / Local Backup Encryption & Default Configuration",
+      "weight": 4,
+      "configurable": true,
+      "rubric": "0=Mandatory plaintext cloud backup; 1=Opt-in/prompted unencrypted cloud backup by default; 4=No unencrypted cloud exposure (or opt-in E2EE backup); 5=64-char/passkey E2EE backup.",
+      "signal_default": 4,
+      "signal_hardened": 5,
+      "signal_confidence": "B",
+      "signal_note": "Never creates unencrypted cloud backups by default; supports encrypted local Android & Secure Backups.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 4,
+      "whatsapp_confidence": "A",
+      "whatsapp_note": "Standard Google Drive/iCloud backups are NOT E2EE by default; user must explicitly turn on E2EE Backups (NCC Group audited).",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/9708267671322-Signal-Secure-Backups",
+        "https://www.nccgroup.com/research/public-report-whatsapp-end-to-end-encrypted-backups-security-assessment/"
+      ]
+    },
+    {
+      "id": "R03",
+      "dimension_id": "R",
+      "name": "Local Storage, Media Auto-Download & Residual Exposure",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=Unencrypted local DB + open media; 1=Auto-download leaks media to gallery; 3=Encrypted DB + app lock; 4=Auto-download off + Screen/Chat Lock + export blocks.",
+      "signal_default": 3,
+      "signal_hardened": 4,
+      "signal_confidence": "B",
+      "signal_note": "SQLCipher-encrypted local database; Hardened adds Screen Lock, Screen Security, Incognito Keyboard.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 4,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Default auto-downloads media to device storage; Hardened disables auto-download + enables Chat Lock & Advanced Privacy.",
+      "evidence_urls": [
+        "https://support.signal.org/hc/en-us/articles/360007059572-Screen-Lock",
+        "https://blog.whatsapp.com/introducing-advanced-chat-privacy"
+      ]
+    },
+    {
+      "id": "T01",
+      "dimension_id": "T",
+      "name": "Parent-Company & Affiliate Data Sharing",
+      "weight": 3,
+      "configurable": false,
+      "rubric": "0=Unrestricted cross-entity monetization; 1=Broad affiliate sharing under non-EEA policy; 5=Independent non-profit with no ad-tech parent.",
+      "signal_default": 5,
+      "signal_hardened": 5,
+      "signal_confidence": "B",
+      "signal_note": "Independent 501(c)(3) non-profit (Signal Foundation); no corporate parent or ad-tech affiliates.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 1,
+      "whatsapp_confidence": "A",
+      "whatsapp_note": "Meta Platforms subsidiary; India Non-EEA policy permits Meta-company sharing (subject to CCI ₹213.14 cr antitrust order).",
+      "evidence_urls": [
+        "https://signal.org/legal/",
+        "https://www.whatsapp.com/legal/privacy-policy"
+      ]
+    },
+    {
+      "id": "T02",
+      "dimension_id": "T",
+      "name": "Third-Party Service Providers & AI / Integrations",
+      "weight": 3,
+      "configurable": true,
+      "rubric": "0=Uncontrolled SDK sharing; 2=Broad provider/AI ecosystem; 3=Restricted AI/export via user controls; 4=Minimal infrastructure providers only.",
+      "signal_default": 4,
+      "signal_hardened": 4,
+      "signal_confidence": "B",
+      "signal_note": "Uses minimal cloud/SMS verification providers under strict data minimization.",
+      "whatsapp_default": 2,
+      "whatsapp_hardened": 3,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Integrates Meta AI and Business APIs; Advanced Chat Privacy restricts Meta AI usage and exports in sensitive chats.",
+      "evidence_urls": [
+        "https://signal.org/legal/",
+        "https://blog.whatsapp.com/introducing-advanced-chat-privacy"
+      ]
+    },
+    {
+      "id": "T03",
+      "dimension_id": "T",
+      "name": "Advertising, Analytics & Commercial Data Processing",
+      "weight": 2,
+      "configurable": false,
+      "rubric": "0=In-chat behavioral ad targeting; 1=Commercial/business-ecosystem metadata processing; 5=Zero advertising or commercial profiling.",
+      "signal_default": 5,
+      "signal_hardened": 5,
+      "signal_confidence": "B",
+      "signal_note": "Donation-funded non-profit; zero ads, trackers, or commercial profiling.",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 2,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Personal chat content is E2EE, but non-EEA policy supports commercial/business messaging analytics & ecosystem signals.",
+      "evidence_urls": [
+        "https://signal.org/legal/",
+        "https://www.whatsapp.com/legal/privacy-policy"
+      ]
+    },
+    {
+      "id": "G01",
+      "dimension_id": "G",
+      "name": "Transparency Reports & Law-Enforcement Disclosures",
+      "weight": 3,
+      "configurable": false,
+      "rubric": "0=No disclosures; 3=Aggregate corporate transparency reports; 5=Full published subpoena/court records demonstrating minimal data.",
+      "signal_default": 5,
+      "signal_hardened": 5,
+      "signal_confidence": "A",
+      "signal_note": "Publishes unredacted/full judicial subpoenas & responses on signal.org/bigbrother/ showing only two timestamps retained.",
+      "whatsapp_default": 3,
+      "whatsapp_hardened": 3,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Covered under Meta's biannual aggregate Transparency Reports (country-level request volumes).",
+      "evidence_urls": [
+        "https://signal.org/bigbrother/",
+        "https://transparency.meta.com/"
+      ]
+    },
+    {
+      "id": "G02",
+      "dimension_id": "G",
+      "name": "Independent Security Audits & Vulnerability Disclosure",
+      "weight": 3,
+      "configurable": false,
+      "rubric": "0=No audits/bounty; 3=Targeted feature audits + bug bounty; 4=Open protocol + academic/public audits + bounty.",
+      "signal_default": 4,
+      "signal_hardened": 4,
+      "signal_confidence": "A",
+      "signal_note": "Protocol formally analyzed in peer-reviewed cryptography literature + active security disclosure program.",
+      "whatsapp_default": 3,
+      "whatsapp_hardened": 3,
+      "whatsapp_confidence": "A",
+      "whatsapp_note": "Commissioned NCC Group audit on E2EE Backups + Meta Bug Bounty; core client remains closed-source.",
+      "evidence_urls": [
+        "https://github.com/signalapp/libsignal",
+        "https://www.nccgroup.com/research/public-report-whatsapp-end-to-end-encrypted-backups-security-assessment/"
+      ]
+    },
+    {
+      "id": "G03",
+      "dimension_id": "G",
+      "name": "Retention Policy Clarity & Regulatory Readiness (India DPDP / CCI)",
+      "weight": 2,
+      "configurable": false,
+      "rubric": "0=Opaque/illegal practices; 2=Complex policy with historical forced-consent disputes; 4=Clear, concise policy aligned with minimization.",
+      "signal_default": 4,
+      "signal_hardened": 4,
+      "signal_confidence": "B",
+      "signal_note": "Concise policy; architecture naturally aligns with India DPDP Act 2023 data minimization before May 2027 Phase-3 enforcement.",
+      "whatsapp_default": 2,
+      "whatsapp_hardened": 3,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "2021 India policy triggered CCI ₹213.14 cr penalty over forced Meta sharing; DPDP Rules 2025 full compliance deadline is 13 May 2027.",
+      "evidence_urls": [
+        "https://signal.org/legal/",
+        "https://www.whatsapp.com/legal/privacy-policy"
+      ]
+    },
+    {
+      "id": "G04",
+      "dimension_id": "G",
+      "name": "Open-Source Availability & Independent Verifiability",
+      "weight": 2,
+      "configurable": false,
+      "rubric": "0=Completely opaque; 1=Proprietary client/server (protocol whitepaper only); 4=Open-source clients, protocol, and server repositories.",
+      "signal_default": 4,
+      "signal_hardened": 4,
+      "signal_confidence": "A",
+      "signal_note": "Android/iOS/Desktop clients, libsignal, and server repos are public on GitHub (though live server binary isn't remotely attestable).",
+      "whatsapp_default": 1,
+      "whatsapp_hardened": 1,
+      "whatsapp_confidence": "B",
+      "whatsapp_note": "Proprietary closed-source app prevents independent verification of client telemetry and key handling.",
+      "evidence_urls": [
+        "https://github.com/signalapp",
+        "https://www.whatsapp.com/security"
+      ]
+    }
+  ]
+}
